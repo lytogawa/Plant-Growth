@@ -1,6 +1,10 @@
 """Latih model pada seluruh data lalu ekspor ke ONNX (web, mobile, server).
 
+<<<<<<< HEAD
 Hasil: models/plant_growth.onnx, models/plant_growth.tflite (jika ada tensorflow), models/model_meta.json (+ salinan ke deploy/web/).
+=======
+Hasil: models/plant_growth.onnx, models/model_meta.json (+ salinan ke deploy/web/).
+>>>>>>> e345c86fc5903be5e56abb26ce455f094d56843c
 """
 import argparse
 import json
@@ -26,12 +30,15 @@ def ekspor(csv, out_dir="models", web_dir="deploy/web"):
     out = Path(out_dir); out.mkdir(exist_ok=True, parents=True)
     (out / "plant_growth.onnx").write_bytes(onx.SerializeToString())
 
+<<<<<<< HEAD
     try:  # TFLite opsional: butuh tensorflow
         from .tflite_export import ekspor_tflite
         ekspor_tflite(model, len(FEATURES), out / "plant_growth.tflite")
     except ImportError:
         print("tensorflow tidak terpasang: lewati ekspor TFLite")
 
+=======
+>>>>>>> e345c86fc5903be5e56abb26ce455f094d56843c
     ev = evaluasi(df).set_index("target")
     meta = {
         "features": FEATURES, "targets": TARGETS, "n_samples": int(len(df)),

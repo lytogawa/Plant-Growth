@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant Growth Predictor (ONNX di browser)</title>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.1/dist/ort.min.js"></script>
+<style>body{font-family:system-ui;max-width:560px;margin:2rem auto;padding:0 1rem;line-height:1.6}
+label{display:flex;justify-content:space-between;margin-top:.8rem}input{width:100%}
+.w{background:#fff4e5;border-left:4px solid #e08a00;padding:.6rem .9rem;margin:1rem 0;font-size:.9rem}
+td,th{padding:.3rem .6rem;border-bottom:1px solid #ddd;text-align:left}</style></head><body>
+<h1>Prediksi Pertumbuhan Plantlet</h1>
+<div class="w" id="warn">Memuat model…</div>
+<div id="form"></div><h3>Hasil prediksi</h3><table id="out"></table>
+<script>
+let sess, meta;
+async function init(){
+  meta = await (await fetch('model_meta.json')).json();
+  sess = await ort.InferenceSession.create('plant_growth.onnx');
+  const cv = meta.targets.map(t=>t+': '+meta.r2[t]['R2 LOOCV'].toFixed(2)).join(', ');
+  document.getElementById('warn').textContent =
+    'Model riset dengan '+meta.n_samples+' sampel. R² LOOCV → '+cv+'. Gunakan sebagai alat eksplorasi, bukan prediksi pasti.';
+  const f = document.getElementById('form');
+  meta.features.forEach(n=>{const [lo,hi]=meta.ranges[n];
+    f.insertAdjacentHTML('beforeend',`<label>${n}<b id="v_${n}">${lo}</b></label>
+      <input type="range" id="${n}" min="${lo}" max="${hi}" step="0.5" value="${lo}">`);});
+  f.addEventListener('input',run); run();
+}
+async function run(){
+  const x = Float32Array.from(meta.features.map(n=>{const v=+document.getElementById(n).value;
+    document.getElementById('v_'+n).textContent=v;return v;}));
+  const r = await sess.run({input:new ort.Tensor('float32',x,[1,x.length])});
+  const y = Object.values(r)[0].data;
+  document.getElementById('out').innerHTML = meta.targets.map((t,i)=>`<tr><th>${t}</th><td>${y[i].toFixed(2)}</td></tr>`).join('');
+}
+init();
+</script></body></html>

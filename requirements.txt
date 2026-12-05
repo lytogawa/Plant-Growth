@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+skl2onnx
+onnxruntime
+fastapi
+uvicorn
+tabulate
+matplotlib
+seaborn
+# opsional (contoh lain di repo)
+tensorflow
+pytest
+httpx

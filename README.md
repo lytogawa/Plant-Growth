@@ -4,7 +4,7 @@ Riset **Intelligent Control Systems, IoT, Machine Learning & Deep Learning**. Ak
 
 ## Proyek 1 — Tesis Magister, Telkom University: prediksi pertumbuhan anggrek pada sistem TIS (`notebooks/`, `src/plant_growth/`)
 
-> Proyek ini dikerjakan sebagai **tesis magister di Telkom University (Bandung)**, bukan proyek Politeknik Manahijul Huda.
+> Proyek ini dikerjakan sebagai **tesis magister di Telkom University (Bandung)**.
 
 Prediksi lima target pertumbuhan plantlet (**Shoot, Root, NodeNum, ShootNum, CanopyArea**) dari lima fitur perlakuan: intensitas cahaya **Blue, Red, White, Far-red** dan konsentrasi **Sucrose**. Dataset: 66 sampel.
 
